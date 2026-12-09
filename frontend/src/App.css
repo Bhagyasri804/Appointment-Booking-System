@@ -397,7 +397,7 @@ line-height: 1.6;
 .auth-card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) + 2px);
   padding: 2.25rem;
   width: 100%;
   max-width: 440px;

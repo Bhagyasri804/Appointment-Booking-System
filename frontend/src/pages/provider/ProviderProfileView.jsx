@@ -1,3 +1,4 @@
+import Panel from '../../components/profileReadiness/Panel'
 import React, { useState, useEffect } from 'react'
 import { getProviderProfile, updateProviderProfile } from '../../services/api'
 
@@ -121,6 +122,7 @@ export const ProviderProfileView = ({ onProfileUpdated }) => {
         </div>
       )}
 
+      {profile && <Panel profile={profile} editing={editMode} onEdit={() => setEditMode(true)} />}
       <div className="provider-profile-grid">
         {/* Profile Summary Card */}
         <div className="admin-card provider-info-card">

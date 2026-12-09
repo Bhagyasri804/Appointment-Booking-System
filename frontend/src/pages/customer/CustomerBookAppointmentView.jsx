@@ -1,3 +1,4 @@
+import Panel from '../../components/slotFinder/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   getCustomerServices,
@@ -456,6 +457,7 @@ export const CustomerBookAppointmentView = ({
                     </span>
                   </div>
 
+                  <Panel slots={slots} onSelect={setSelectedSlot} />
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '0.65rem' }}>
                     {slots.map((slot, idx) => {
                       const isAvailable = slot.status === 'AVAILABLE'

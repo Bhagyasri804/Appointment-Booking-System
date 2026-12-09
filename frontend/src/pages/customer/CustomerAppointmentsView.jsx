@@ -1,3 +1,4 @@
+import Panel from '../../components/visitPlanner/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   getCustomerAppointments,
@@ -205,6 +206,7 @@ export const CustomerAppointmentsView = ({
 
   return (
     <div className="customer-appointments-container">
+      <Panel rows={appointments} loading={loading} />
       {/* View Header */}
       <div className="admin-view-header">
         <div>

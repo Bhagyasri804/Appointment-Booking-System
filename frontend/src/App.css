@@ -236,7 +236,7 @@
 
 .hero-cta-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 1.15rem;
   justify-content: center;
   align-items: center;
 }

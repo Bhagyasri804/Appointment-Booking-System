@@ -1,3 +1,4 @@
+import Panel from '../../components/alertReview/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   getCustomerNotifications,
@@ -85,6 +86,7 @@ export const CustomerNotificationsView = ({
 
   return (
     <div className="customer-notifications-container">
+      <Panel rows={notifications} loading={loading} />
       <div className="admin-view-header">
         <div>
           <h2>🔔 Notifications &amp; Booking Alerts</h2>

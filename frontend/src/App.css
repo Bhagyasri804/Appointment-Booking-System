@@ -335,7 +335,7 @@
 }
 
 .status-value {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
   word-break: break-all;

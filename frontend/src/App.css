@@ -828,21 +828,13 @@
   border-color: #ef4444;
 }
 
-/* Main Area */
+
 .admin-main-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-
-.admin-topbar {
-  background: white;
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.85rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  min-height: 0;
 }
 
 .topbar-left {

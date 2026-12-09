@@ -1,3 +1,4 @@
+import CatalogAuditPanel from '../../components/catalogAudit/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   getAdminServices,
@@ -238,6 +239,7 @@ export const AdminServicesView = () => {
 
   return (
     <div className="admin-subview-container">
+      {!loading && !error && <CatalogAuditPanel rows={services} />}
       {/* Subview Header with Action Buttons */}
       <div className="subview-header-row">
         <div>

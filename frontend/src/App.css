@@ -384,9 +384,9 @@
 .feature-desc {
   font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
 }
-
+line-height: 1.6;
 /* Auth Cards */
 .auth-page-container {
   display: flex;

@@ -791,6 +791,7 @@
 
 .admin-text {
   overflow: hidden;
+  min-width: 0;
 }
 
 .admin-name {

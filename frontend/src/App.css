@@ -365,10 +365,9 @@
 }
 
 .feature-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
 }
-
 .feature-icon {
   font-size: 1.75rem;
   margin-bottom: 0.85rem;

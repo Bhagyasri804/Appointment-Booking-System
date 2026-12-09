@@ -1,3 +1,4 @@
+import AccountAuditPanel from '../../components/accountAudit/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import { getAdminUsersPaged, updateUserStatus } from '../../services/api'
 import { useAuth } from '../../context/AuthContext'
@@ -93,6 +94,7 @@ export const AdminUsersView = () => {
 
   return (
     <div className="admin-subview-container">
+      {!loading && !error && <AccountAuditPanel rows={users} />}
       {/* Header & Controls */}
       <div className="subview-header-row">
         <div>

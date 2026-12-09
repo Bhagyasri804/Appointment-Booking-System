@@ -1,0 +1,15 @@
+.bookingReview-panel {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #172b3a;
+}
+.bookingReview-panel h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.bookingReview-summary { margin: .5rem 0; color: #334155; }
+.bookingReview-panel label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
+.bookingReview-panel input { max-width: 100%; padding: .4rem; border: 1px solid #94a3b8; border-radius: 5px; }
+.bookingReview-results { margin: .75rem 0 0; padding-left: 1.5rem; overflow-wrap: anywhere; }
+.bookingReview-results li { padding: .5rem 0; border-bottom: 1px solid #e2e8f0; }
+.bookingReview-panel button:focus-visible, .bookingReview-panel input:focus-visible { outline: 2px solid #0369a1; outline-offset: 3px; }

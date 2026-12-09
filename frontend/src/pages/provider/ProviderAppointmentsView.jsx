@@ -1,3 +1,4 @@
+import Panel from '../../components/dailyQueue/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   getProviderAppointments,
@@ -151,6 +152,7 @@ export const ProviderAppointmentsView = ({ initialStatus = 'ALL', onAppointmentA
 
   return (
     <div className="provider-appointments-container">
+      <Panel rows={appointments} loading={loading} />
       <div className="admin-view-header">
         <div>
           <h2>📋 Patient &amp; Client Appointment Management</h2>

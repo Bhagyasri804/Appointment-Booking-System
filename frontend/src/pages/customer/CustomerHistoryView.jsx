@@ -1,3 +1,4 @@
+import HistoryInsightsPanel from '../../components/historyInsights/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import { getCustomerAppointmentHistory } from '../../services/api'
 
@@ -85,6 +86,7 @@ export const CustomerHistoryView = () => {
 
   return (
     <div className="customer-history-container">
+      {!loading && !error && <HistoryInsightsPanel rows={history} />}
       <div className="admin-view-header">
         <div>
           <h2>📜 Appointment History &amp; Records Archive</h2>

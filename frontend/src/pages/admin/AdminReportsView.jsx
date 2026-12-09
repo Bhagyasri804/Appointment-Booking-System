@@ -1,3 +1,4 @@
+import Panel from '../../components/reportExport/Panel'
 import React, { useState, useEffect } from 'react'
 import { getAdminReports } from '../../services/api'
 
@@ -53,6 +54,7 @@ export const AdminReportsView = () => {
         </div>
       </div>
 
+      <Panel rows={monthlyStats} />
       {/* KPI Overview Cards */}
       <div className="reports-kpi-grid">
         <div className="report-card">

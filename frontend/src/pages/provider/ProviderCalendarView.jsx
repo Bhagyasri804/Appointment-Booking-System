@@ -1,3 +1,4 @@
+import Panel from '../../components/calendarCapacity/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import { getProviderCalendarDay } from '../../services/api'
 
@@ -83,6 +84,7 @@ export const ProviderCalendarView = () => {
         </div>
       )}
 
+      {!loading && !error && daySchedule && <Panel slots={slots} />}
       {/* Date Navigation & Controls Bar */}
       <div className="calendar-toolbar-card">
         <div className="date-nav-controls">

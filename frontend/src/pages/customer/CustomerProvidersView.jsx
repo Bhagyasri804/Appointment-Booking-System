@@ -1,3 +1,4 @@
+import ProviderDaysPanel from '../../components/providerDays/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import { getCustomerProviders, getCustomerProviderAvailability } from '../../services/api'
 
@@ -58,6 +59,7 @@ export const CustomerProvidersView = ({ onBookProvider }) => {
 
   return (
     <div className="customer-providers-container">
+      {!loading && !error && <ProviderDaysPanel rows={providers} />}
       {/* Header */}
       <div className="admin-view-header">
         <div>

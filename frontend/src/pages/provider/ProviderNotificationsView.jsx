@@ -1,3 +1,4 @@
+import Panel from '../../components/providerInbox/Panel'
 import React, { useState, useEffect } from 'react'
 import {
   getProviderNotifications,
@@ -105,6 +106,7 @@ export const ProviderNotificationsView = ({ onNotificationsUpdated, onNavigateTo
         </div>
       )}
 
+      {!loading && !error && <Panel notifications={notifications} onRead={handleMarkRead} />}
       {loading ? (
         <div className="admin-loading-container">
           <div className="spinner"></div>

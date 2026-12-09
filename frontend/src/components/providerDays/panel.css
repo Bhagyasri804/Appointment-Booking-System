@@ -1,0 +1,16 @@
+.providerDays-panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+.providerDays-panel h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.providerDays-panel p { margin: .5rem 0; }
+.providerDays-panel label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.providerDays-panel select { max-width: 100%; padding: .4rem; }
+.providerDays-panel ul { padding-left: 1.25rem; margin: .75rem 0 0; }
+.providerDays-panel li { padding: .25rem 0; }
+.providerDays-panel :focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }

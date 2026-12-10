@@ -33,7 +33,7 @@ export const Home = ({ onHealthUpdate }) => {
       <section className="hero-section">
         <h1 className="hero-title">Appointment Booking System</h1>
         <p className="hero-subtitle">
-          Secure, enterprise-grade appointment management with Role-Based Access Control, JWT authentication, and real-time scheduling.
+          Book appointments easily, manage schedules, and stay updated.
         </p>
 
         <div className="hero-cta-buttons">

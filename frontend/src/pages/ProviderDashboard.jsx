@@ -119,7 +119,7 @@ export const ProviderDashboard = () => {
           </div>
           <div>
             <div className="sidebar-title">Provider Console</div>
-            <div className="sidebar-subtitle">Clinical Schedule</div>
+            <div className="sidebar-subtitle">Provider Schedule</div>
           </div>
         </div>
 

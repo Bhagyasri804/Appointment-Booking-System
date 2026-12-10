@@ -1,3 +1,4 @@
+import RecentVisitSearch from '../../components/recentVisitSearch/Panel'
 import React from 'react'
 
 export const CustomerOverviewView = ({
@@ -37,6 +38,7 @@ export const CustomerOverviewView = ({
 
   return (
     <div className="overview-container">
+      {!loading && !error && <RecentVisitSearch rows={stats?.recentAppointments || []} onOpen={() => onTabChange('appointments')} />}
       {/* Welcome Banner */}
       <div className="provider-banner-card">
         <div className="banner-content">

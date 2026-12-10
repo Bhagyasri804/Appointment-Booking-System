@@ -1,3 +1,4 @@
+import ScheduleGapsPanel from '../../components/scheduleGaps/Panel.jsx'
 import WeeklyHoursPanel from '../../components/weeklyHours/Panel.jsx';
 import React, { useState, useEffect } from 'react'
 import {
@@ -178,6 +179,7 @@ export const ProviderAvailabilityView = () => {
   return (
     <div className="provider-availability-container">
       {!loading && !error && <WeeklyHoursPanel rows={availabilities} />}
+      {!loading && !error && <ScheduleGapsPanel rows={availabilities} onAdd={handleOpenAddModal} />}
       <div className="admin-view-header">
         <div>
           <h2>⏰ Working Hours &amp; Availability Schedule</h2>

@@ -1,0 +1,7 @@
+.periodTotals-panel { margin: 1rem 0; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #1e293b; overflow-wrap: anywhere; }
+.periodTotals-panel h3 { margin: 0 0 .75rem; font-size: 1rem; }
+.periodTotals-panel select, .periodTotals-panel button { padding: .45rem .7rem; border: 1px solid #94a3b8; border-radius: 6px; background: #f8fafc; color: #0f172a; max-width: 100%; }
+.periodTotals-panel li { margin: .4rem 0; }
+.periodTotals-panel .choices { display: flex; flex-wrap: wrap; gap: .75rem; }
+.periodTotals-panel progress { width: 100%; accent-color: #0f766e; }
+.periodTotals-panel .description { white-space: pre-wrap; }

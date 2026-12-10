@@ -1,3 +1,4 @@
+import PeriodTotals from '../../components/periodTotals/Panel.jsx'
 import ServiceRanking from '../../components/serviceRanking/Panel'
 import Panel from '../../components/reportExport/Panel'
 import React, { useState, useEffect } from 'react'
@@ -48,6 +49,7 @@ export const AdminReportsView = () => {
 
   return (
     <div className="admin-subview-container">
+      <PeriodTotals rows={monthlyStats} />
       <div className="subview-header-row">
         <div>
           <h2>📈 Reports &amp; Business Intelligence</h2>

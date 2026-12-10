@@ -1,3 +1,4 @@
+import HistoryProviders from '../../components/historyProviders/Panel.jsx'
 import NewPanel from '../../components/historyReceipt/Panel.jsx'
 import HistoryInsightsPanel from '../../components/historyInsights/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
@@ -87,6 +88,7 @@ export const CustomerHistoryView = () => {
 
   return (
     <div className="customer-history-container">
+      {!loading && !error && <HistoryProviders rows={history} onSelect={setSelectedAppointment} />}
       {!loading && !error && <HistoryInsightsPanel rows={history} />}
       {!loading && !error && <NewPanel rows={history} />}
       <div className="admin-view-header">

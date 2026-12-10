@@ -1,0 +1,6 @@
+.bookingAge { border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; margin: 1rem 0; background: #fff; color: #1e293b; }
+.bookingAge h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.bookingAge label { display: inline-flex; align-items: center; gap: .5rem; margin: .35rem .75rem .35rem 0; flex-wrap: wrap; }
+.bookingAge input, .bookingAge select, .bookingAge button { padding: .4rem .65rem; border: 1px solid #94a3b8; border-radius: 6px; background: white; color: #1e293b; }
+.bookingAge ul { padding-left: 1.25rem; margin: .5rem 0; }
+.bookingAge button:focus-visible, .bookingAge input:focus-visible, .bookingAge select:focus-visible { outline: 2px solid #0f766e; }

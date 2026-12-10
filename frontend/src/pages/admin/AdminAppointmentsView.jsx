@@ -1,3 +1,4 @@
+import NewPanel from '../../components/bookingAge/Panel.jsx'
 import Panel from '../../components/bookingReview/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import { getAdminAppointments, cancelAppointment } from '../../services/api'
@@ -114,6 +115,7 @@ export const AdminAppointmentsView = () => {
   return (
     <div className="admin-subview-container">
       <Panel rows={appointments} loading={loading} />
+      {!loading && <NewPanel rows={appointments} onSelect={setSelectedAppointment} />}
       {/* Header */}
       <div className="subview-header-row">
         <div>

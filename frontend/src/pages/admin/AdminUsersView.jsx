@@ -1,3 +1,4 @@
+import NewPanel from '../../components/userRoleSummary/Panel.jsx'
 import AccountAuditPanel from '../../components/accountAudit/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import { getAdminUsersPaged, updateUserStatus } from '../../services/api'
@@ -94,7 +95,8 @@ export const AdminUsersView = () => {
 
   return (
     <div className="admin-subview-container">
-      {!loading && !error && <AccountAuditPanel rows={users} />}
+      {!loading && message.type !== "error" && <AccountAuditPanel rows={users} />}
+      {!loading && message.type !== "error" && <NewPanel rows={users} onRole={role=>{setRoleFilter(role);setPage(0)}} />}
       {/* Header & Controls */}
       <div className="subview-header-row">
         <div>

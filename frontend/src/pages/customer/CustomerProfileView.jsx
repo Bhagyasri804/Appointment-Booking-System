@@ -76,7 +76,7 @@ export const CustomerProfileView = ({ onProfileUpdated }) => {
       {profile && <ProfileChanges saved={profile} draft={{fullName, phoneNumber, description}} onReset={() => { setFullName(profile.fullName || ''); setPhoneNumber(profile.phoneNumber || ''); setDescription(profile.description || ''); setError(''); setSuccess('') }} disabled={saving} />}
       <div className="admin-view-header">
         <div>
-          <h2>👤 My Customer Profile</h2>
+          <h2>👤 My Profile</h2>
           <p>Manage your account identity, contact information, and personal preferences.</p>
         </div>
       </div>

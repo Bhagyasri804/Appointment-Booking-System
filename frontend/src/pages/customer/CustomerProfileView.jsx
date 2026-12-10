@@ -1,3 +1,4 @@
+import ProfileChanges from '../../components/profileChanges/Panel'
 import React, { useState, useEffect } from 'react'
 import { getCustomerProfile, updateCustomerProfile } from '../../services/api'
 
@@ -72,6 +73,7 @@ export const CustomerProfileView = ({ onProfileUpdated }) => {
 
   return (
     <div className="customer-profile-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
+      {profile && <ProfileChanges saved={profile} draft={{fullName, phoneNumber, description}} onReset={() => { setFullName(profile.fullName || ''); setPhoneNumber(profile.phoneNumber || ''); setDescription(profile.description || ''); setError(''); setSuccess('') }} disabled={saving} />}
       <div className="admin-view-header">
         <div>
           <h2>👤 My Customer Profile</h2>

@@ -1,3 +1,4 @@
+import NewPanel from '../../components/serviceDuration/Panel.jsx'
 import Panel from '../../components/serviceCompare/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import { getCustomerServices, getCustomerCategories } from '../../services/api'
@@ -63,6 +64,7 @@ export const CustomerServicesView = ({ onBookService }) => {
   return (
     <div className="customer-services-container">
       <Panel rows={services} loading={loading} />
+      {!loading && !error && <NewPanel rows={services} />}
       {/* Header */}
       <div className="admin-view-header">
         <div>

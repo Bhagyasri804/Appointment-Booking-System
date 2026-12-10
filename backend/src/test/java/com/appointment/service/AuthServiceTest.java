@@ -138,6 +138,25 @@ class AuthServiceTest {
         assertTrue(tokenProvider.validateToken(response.getToken()));
         assertEquals("SERVICE_PROVIDER", tokenProvider.getRoleFromToken(response.getToken()));
     }
+@Test
+@DisplayName("Should normalize registration fields and default role to CUSTOMER")
+void shouldNormalizeRegistrationFieldsAndDefaultRole() {
+    RegisterRequest request = RegisterRequest.builder()
+            .fullName("  Alice Customer  ")
+            .email("  ALICE@EXAMPLE.COM  ")
+            .password("Password123")
+            .phoneNumber("  9876543210  ")
+            .build();
+
+    AuthResponse response = authService.register(request);
+
+    assertEquals("alice@example.com", response.getEmail());
+    assertEquals("Alice Customer", response.getFullName());
+    assertEquals(Role.CUSTOMER, response.getRole());
+
+    User savedUser = userRepository.findByEmail("alice@example.com").orElseThrow();
+    assertEquals("9876543210", savedUser.getPhoneNumber());
+}
 
     @Test
     @DisplayName("Should reject direct registration as ADMIN")

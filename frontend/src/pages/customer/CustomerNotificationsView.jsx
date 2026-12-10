@@ -1,3 +1,4 @@
+import NotificationGroupsPanel from '../../components/notificationGroups/Panel.jsx'
 import Panel from '../../components/alertReview/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
@@ -87,6 +88,7 @@ export const CustomerNotificationsView = ({
   return (
     <div className="customer-notifications-container">
       <Panel rows={notifications} loading={loading} />
+      {!loading && !error && <NotificationGroupsPanel rows={notifications} onRead={handleMarkRead} />}
       <div className="admin-view-header">
         <div>
           <h2>🔔 Notifications &amp; Booking Alerts</h2>

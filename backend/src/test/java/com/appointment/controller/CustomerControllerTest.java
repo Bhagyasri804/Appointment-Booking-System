@@ -2,6 +2,7 @@ package com.appointment.controller;
 
 import com.appointment.dto.ApiResponse;
 import com.appointment.dto.AppointmentResponse;
+import com.appointment.dto.AvailabilityDto;
 import com.appointment.dto.BookAppointmentRequest;
 import com.appointment.dto.CancelAppointmentRequest;
 import com.appointment.dto.CustomerDashboardDto;
@@ -230,4 +231,83 @@ class CustomerControllerTest {
         assertEquals(200, response.getStatusCode().value());
         assertEquals(1, response.getBody().getData().size());
         assertEquals("Healthcare", response.getBody().getData().get(0).getName());
+    }
+    @Test
+    @DisplayName("GET /api/customer/providers returns provider listings")
+    void testGetProviders() {
+        CustomerProviderDto provider = CustomerProviderDto.builder()
+                .id(2L)
+                .fullName("Dr. Smith")
+                .specialization("Dental")
+                .enabled(true)
+                .build();
+
+        when(customerService.getProviders("Smith")).thenReturn(List.of(provider));
+
+        ResponseEntity<ApiResponse<List<CustomerProviderDto>>> response =
+                controller.getProviders("Smith");
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(1, response.getBody().getData().size());
+        assertEquals("Dr. Smith", response.getBody().getData().get(0).getFullName());
+    }
+
+    @Test
+    @DisplayName("GET /api/customer/providers/{id} returns provider details")
+    void testGetProviderById() {
+        CustomerProviderDto provider = CustomerProviderDto.builder()
+                .id(2L)
+                .fullName("Dr. Smith")
+                .specialization("Dental")
+                .enabled(true)
+                .build();
+
+        when(customerService.getProviderById(2L)).thenReturn(provider);
+
+        ResponseEntity<ApiResponse<CustomerProviderDto>> response =
+                controller.getProviderById(2L);
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals("Dr. Smith", response.getBody().getData().getFullName());
+    }
+
+    @Test
+    @DisplayName("GET /api/customer/providers/{id}/availability returns availability")
+    void testGetProviderAvailability() {
+        AvailabilityDto availability = AvailabilityDto.builder()
+                .id(1L)
+                .dayOfWeek(java.time.DayOfWeek.MONDAY)
+                .startTime(LocalTime.of(9, 0))
+                .endTime(LocalTime.of(17, 0))
+                .active(true)
+                .build();
+
+        when(customerService.getProviderAvailability(2L)).thenReturn(List.of(availability));
+
+        ResponseEntity<ApiResponse<List<AvailabilityDto>>> response =
+                controller.getProviderAvailability(2L);
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(1, response.getBody().getData().size());
+        assertEquals(LocalTime.of(9, 0), response.getBody().getData().get(0).getStartTime());
+    }
+
+    @Test
+    @DisplayName("GET /api/customer/available-slots returns time slots")
+    void testGetAvailableSlots() {
+        LocalDate date = LocalDate.of(2026, 12, 15);
+        TimeSlotDto slot = TimeSlotDto.builder()
+                .startTime(LocalTime.of(10, 0))
+                .endTime(LocalTime.of(10, 30))
+                .status("AVAILABLE")
+                .build();
+
+        when(customerService.getAvailableSlots(2L, 1L, date)).thenReturn(List.of(slot));
+
+        ResponseEntity<ApiResponse<List<TimeSlotDto>>> response =
+                controller.getAvailableSlots(2L, 1L, date);
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(1, response.getBody().getData().size());
+        assertEquals("AVAILABLE", response.getBody().getData().get(0).getStatus());
     }}

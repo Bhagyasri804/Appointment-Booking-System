@@ -1,3 +1,4 @@
+import FreeWindows from '../../components/freeWindows/Panel.jsx'
 import Panel from '../../components/calendarCapacity/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import { getProviderCalendarDay } from '../../services/api'
@@ -70,6 +71,7 @@ export const ProviderCalendarView = () => {
 
   return (
     <div className="provider-calendar-container">
+      {!loading && !error && daySchedule && <FreeWindows slots={slots} />}
       <div className="admin-view-header">
         <div>
           <h2>📅 Appointment Calendar &amp; Slot Schedule</h2>

@@ -1,3 +1,4 @@
+import ServiceRanking from '../../components/serviceRanking/Panel'
 import Panel from '../../components/reportExport/Panel'
 import React, { useState, useEffect } from 'react'
 import { getAdminReports } from '../../services/api'
@@ -55,6 +56,7 @@ export const AdminReportsView = () => {
       </div>
 
       <Panel rows={monthlyStats} />
+      <ServiceRanking rows={popularity} />
       {/* KPI Overview Cards */}
       <div className="reports-kpi-grid">
         <div className="report-card">

@@ -61,7 +61,7 @@ function AppContent() {
         </Routes>
       </main>
       <footer className="app-footer">
-        Appointment Booking System &copy; {new Date().getFullYear()} &bull; Feature 2: Authentication &amp; RBAC Active
+        Appointment Booking System &copy; {new Date().getFullYear()} &bull; Secure Appointment Management Enabled
       </footer>
     </div>
   )

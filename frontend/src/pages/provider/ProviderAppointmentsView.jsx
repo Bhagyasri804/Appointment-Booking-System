@@ -1,3 +1,4 @@
+import NewPanel from '../../components/scheduleClashes/Panel.jsx'
 import Panel from '../../components/dailyQueue/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
@@ -153,6 +154,7 @@ export const ProviderAppointmentsView = ({ initialStatus = 'ALL', onAppointmentA
   return (
     <div className="provider-appointments-container">
       <Panel rows={appointments} loading={loading} />
+      {!loading && !error && <NewPanel rows={appointments} onSelect={setSelectedAppointment} />}
       <div className="admin-view-header">
         <div>
           <h2>📋 Patient &amp; Client Appointment Management</h2>

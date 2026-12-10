@@ -1,3 +1,4 @@
+import BookingChecklist from '../../components/bookingChecklist/Panel.jsx'
 import Panel from '../../components/slotFinder/Panel'
 import React, { useState, useEffect, useCallback } from 'react'
 import {
@@ -266,6 +267,7 @@ export const CustomerBookAppointmentView = ({
 
   return (
     <div className="book-appointment-view">
+      <BookingChecklist service={selectedService} provider={selectedProvider} date={selectedDate} slot={selectedSlot} today={todayStr} />
       <div className="admin-view-header">
         <div>
           <h2>📅 Schedule an Appointment</h2>

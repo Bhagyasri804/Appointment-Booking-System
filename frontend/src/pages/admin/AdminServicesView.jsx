@@ -1,3 +1,4 @@
+import CategoryCoveragePanel from '../../components/categoryCoverage/Panel.jsx'
 import CatalogAuditPanel from '../../components/catalogAudit/Panel.jsx';
 import React, { useState, useEffect, useCallback } from 'react'
 import {
@@ -239,7 +240,8 @@ export const AdminServicesView = () => {
 
   return (
     <div className="admin-subview-container">
-      {!loading && !error && <CatalogAuditPanel rows={services} />}
+      {!loading && message.type !== "error" && <CatalogAuditPanel rows={services} />}
+      {!loading && message.type !== "error" && <CategoryCoveragePanel rows={services} categories={categories} onSelect={id=>{setCategoryFilter(String(id));setPage(0)}} />}
       {/* Subview Header with Action Buttons */}
       <div className="subview-header-row">
         <div>

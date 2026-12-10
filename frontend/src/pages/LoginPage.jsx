@@ -135,7 +135,7 @@ export const LoginPage = () => {
             className="btn-submit-auth"
             disabled={submitting}
           >
-            {submitting ? 'Signing in...' : 'Sign In'}
+            {submitting ? 'Signing in...' : 'Login to Account'}
           </button>
         </form>
 

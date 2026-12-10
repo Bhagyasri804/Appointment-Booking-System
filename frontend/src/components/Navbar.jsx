@@ -43,7 +43,7 @@ export const Navbar = ({ backendHealthy }) => {
       <div className="header-left">
         <Link to="/" className="logo-area">
           <div className="logo-icon">AB</div>
-          <span className="logo-text">Appointment Booking</span>
+          <span className="logo-text">Book Appointments</span>
         </Link>
 
         {/* Backend health pulse indicator */}

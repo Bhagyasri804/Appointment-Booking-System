@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
+import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -51,4 +52,23 @@ class JwtTokenProviderTest {
         assertFalse(tokenProvider.validateToken(""));
         assertFalse(tokenProvider.validateToken(null));
     }
+    @Test
+@DisplayName("Should extract expiration instant from generated token")
+void shouldExtractExpirationInstant() {
+    UserPrincipal principal = UserPrincipal.builder()
+            .id(1L)
+            .fullName("John Doe")
+            .email("john@example.com")
+            .role(Role.CUSTOMER)
+            .enabled(true)
+            .build();
+
+    Instant beforeGeneration = Instant.now();
+    String token = tokenProvider.generateToken(principal);
+    Instant expirationInstant = tokenProvider.getExpirationInstant(token);
+
+    assertNotNull(expirationInstant);
+    assertTrue(expirationInstant.isAfter(beforeGeneration));
+    assertTrue(expirationInstant.isBefore(beforeGeneration.plusMillis(expiration + 1000)));
+}
 }

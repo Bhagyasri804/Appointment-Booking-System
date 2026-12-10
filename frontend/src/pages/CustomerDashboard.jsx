@@ -177,7 +177,7 @@ export const CustomerDashboard = () => {
           </div>
           <div>
             <div className="sidebar-title">Customer Portal</div>
-            <div className="sidebar-subtitle">Appointment Booking</div>
+            <div className="sidebar-subtitle">Appointment Portal</div>
           </div>
         </div>
 

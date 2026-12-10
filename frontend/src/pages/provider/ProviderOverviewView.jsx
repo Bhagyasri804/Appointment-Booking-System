@@ -1,3 +1,4 @@
+import ProviderWorkload from '../../components/providerWorkload/Panel'
 import React from 'react'
 
 export const ProviderOverviewView = ({ overview, profile, unreadCount, loading, error, onTabChange }) => {
@@ -39,6 +40,7 @@ export const ProviderOverviewView = ({ overview, profile, unreadCount, loading, 
 
   return (
     <div className="provider-overview-container">
+      <ProviderWorkload stats={stats} onOpen={() => onTabChange('appointments', 'PENDING')} />
       {/* Welcome Banner */}
       <div className="provider-banner-card">
         <div className="provider-banner-text">

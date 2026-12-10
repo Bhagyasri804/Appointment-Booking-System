@@ -1,3 +1,4 @@
+import ProviderPreview from '../../components/providerPreview/Panel.jsx'
 import Panel from '../../components/profileReadiness/Panel'
 import React, { useState, useEffect } from 'react'
 import { getProviderProfile, updateProviderProfile } from '../../services/api'
@@ -96,6 +97,7 @@ export const ProviderProfileView = ({ onProfileUpdated }) => {
 
   return (
     <div className="provider-profile-container">
+      {profile && <ProviderPreview data={editMode ? formData : profile} editing={editMode} />}
       <div className="admin-view-header">
         <div>
           <h2>💼 Provider Profile &amp; Practice Details</h2>

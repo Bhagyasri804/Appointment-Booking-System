@@ -238,4 +238,15 @@ class AdminControllerTest {
         assertSame(cancelled, response.getBody().getData());
         verify(appointmentService).cancelAppointment(8L, request, "admin@test.com");
     }
-}
+
+    @Test
+    void shouldUpdateService() {
+        ServiceRequest request = mock(ServiceRequest.class);
+        ServiceDto updated = mock(ServiceDto.class);
+        when(serviceManagementService.updateService(3L, request)).thenReturn(updated);
+
+        ResponseEntity<ApiResponse<ServiceDto>> response = controller.updateService(3L, request);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertSame(updated, response.getBody().getData());
+    }}

@@ -1,3 +1,4 @@
+import AdminAttention from '../../components/adminAttention/Panel'
 import React from 'react'
 
 export const AdminOverviewView = ({ stats, reports, loading, onTabChange }) => {
@@ -41,6 +42,7 @@ export const AdminOverviewView = ({ stats, reports, loading, onTabChange }) => {
 
   return (
     <div className="admin-overview-container">
+      <AdminAttention stats={s} onOpen={onTabChange} />
       {/* 8 Stats Metric Cards */}
       <section className="stats-metric-grid">
         <div className="metric-card metric-card-blue" onClick={() => onTabChange('users')}>

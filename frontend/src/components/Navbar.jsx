@@ -52,7 +52,7 @@ export const Navbar = ({ backendHealthy }) => {
           title={backendHealthy ? 'Backend API Connected' : 'Backend API Offline'}
         >
           <span className="pulse-dot"></span>
-          {backendHealthy ? 'API Online' : 'API Offline'}
+          {backendHealthy ? 'Backend Online' : 'API Offline'}
         </span>
       </div>
 

@@ -103,7 +103,7 @@ export const RegisterPage = () => {
       <div className="auth-card auth-card-register">
         <div className="auth-card-header">
           <div className="auth-badge-icon">✨</div>
-          <h2>Create Your Account</h2>
+          <h2>Create a New Account</h2>
           <p>Join the Appointment Booking System platform</p>
         </div>
 

@@ -11,6 +11,7 @@ import com.appointment.dto.NotificationDto;
 import com.appointment.dto.PageResponse;
 import com.appointment.dto.RescheduleAppointmentRequest;
 import com.appointment.dto.ServiceDto;
+import com.appointment.dto.ServiceCategoryDto;
 import com.appointment.dto.TimeSlotDto;
 import com.appointment.dto.UpdateCustomerProfileRequest;
 import com.appointment.repository.ServiceCategoryRepository;
@@ -192,4 +193,41 @@ class CustomerControllerTest {
         controller.markAllNotificationsRead(customerUser);
         verify(notificationService).markAllAsRead("customer@appointment.com");
     }
-}
+
+    @Test
+    @DisplayName("GET /api/customer/services/{id} returns service details")
+    void testGetServiceById() {
+        ServiceDto service = ServiceDto.builder()
+                .id(10L)
+                .name("Dental Checkup")
+                .price(new BigDecimal("75.00"))
+                .active(true)
+                .build();
+
+        when(customerService.getServiceById(10L)).thenReturn(service);
+
+        ResponseEntity<ApiResponse<ServiceDto>> response = controller.getServiceById(10L);
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals("Dental Checkup", response.getBody().getData().getName());
+    }
+
+    @Test
+    @DisplayName("GET /api/customer/categories returns active categories")
+    void testGetCategories() {
+        com.appointment.entity.ServiceCategory category =
+                com.appointment.entity.ServiceCategory.builder()
+                        .id(1L)
+                        .name("Healthcare")
+                        .description("Healthcare services")
+                        .active(true)
+                        .build();
+
+        when(categoryRepository.findByActiveTrue()).thenReturn(List.of(category));
+
+        ResponseEntity<ApiResponse<List<ServiceCategoryDto>>> response = controller.getCategories();
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(1, response.getBody().getData().size());
+        assertEquals("Healthcare", response.getBody().getData().get(0).getName());
+    }}

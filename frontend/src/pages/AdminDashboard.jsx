@@ -76,7 +76,7 @@ export const AdminDashboard = () => {
           <div className="sidebar-logo-icon">AB</div>
           <div>
             <div className="sidebar-title">Appointment Admin</div>
-            <div className="sidebar-subtitle">Command Console</div>
+            <div className="sidebar-subtitle">Administration Portal</div>
           </div>
         </div>
 

@@ -212,7 +212,7 @@ export const CustomerAppointmentsView = ({
       {/* View Header */}
       <div className="admin-view-header">
         <div>
-          <h2>📋 My Appointments &amp; Bookings</h2>
+          <h2>📋 My Appointments</h2>
           <p>Review schedule details, manage upcoming visits, or reschedule your appointments.</p>
         </div>
         <button className="btn btn-primary" onClick={() => onBookNew && onBookNew()}>
